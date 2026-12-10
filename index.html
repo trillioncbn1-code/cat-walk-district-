@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="CATWALK DISTRICT — independent street fashion for those who move differently. Discover the latest city-made collection.">
+  <title>CATWALK DISTRICT — Street Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #11110f;
+      --paper: #efeee8;
+      --muted: #9a9992;
+      --acid: #d7ff3f;
+      --line: rgba(239, 238, 232, .2);
+      --sans: "DM Sans", sans-serif;
+      --display: "Space Grotesk", sans-serif;
+    }
+
+    * { box-sizing: border-box; text-shadow: none; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .wrap { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
+
+    .announcement {
+      padding: 10px 20px;
+      background: var(--acid);
+      color: var(--ink);
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    header {
+      position: absolute;
+      z-index: 5;
+      top: 38px;
+      left: 0;
+      width: 100%;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wordmark {
+      font: 700 19px/.88 var(--display);
+      letter-spacing: -.08em;
+    }
+    .wordmark span { display: block; font-size: 9px; letter-spacing: .31em; margin-top: 6px; }
+    .nav-links { display: flex; gap: 38px; align-items: center; }
+    .nav-links a, .nav-shop {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .nav-links a { color: hsla(51, 18%, 92%, 0.78); transition: color .2s; }
+    .nav-links a:hover, .nav-shop:hover { color: var(--acid); }
+    .nav-shop { border: 1px solid var(--line); padding: 12px 17px; }
+    .menu-toggle { display: none; border: 0; background: none; color: var(--paper); font-size: 22px; }
+
+    .hero {
+      min-height: 680px;
+      height: min(820px, 90svh);
+      max-height: 820px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #383730;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(14, 14, 13, .92) 0%, rgba(14, 14, 13, .67) 43%, rgba(14, 14, 13, .08) 100%),
+        linear-gradient(0deg, rgba(14, 14, 13, .44), transparent 35%),
+        url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=2200&q=88") center 38% / cover;
+      transform: scale(1.015);
+    }
+    .hero-content { position: relative; z-index: 1; padding-top: 80px; }
+    .eyebrow {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: var(--acid);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    h1 {
+      max-width: 760px;
+      margin: 24px 0 18px;
+      font: 600 clamp(64px, 9.5vw, 116px)/.84 var(--display);
+      letter-spacing: -.09em;
+      text-transform: uppercase;
+    }
+    h1 span { color: var(--acid); }
+    .hero-copy {
+      max-width: 350px;
+      color: rgba(239, 238, 232, .72);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      margin-top: 22px;
+      padding: 0 22px;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      background: var(--acid);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      transition: background .2s, transform .2s;
+    }
+    .button:hover { background: #e4ff83; transform: translateY(-2px); }
+    .button span { font-size: 17px; line-height: 0; }
+    .hero-index {
+      position: absolute;
+      right: 48px;
+      bottom: 35px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: rgba(239, 238, 232, .7);
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .hero-index::before { content: ""; width: 44px; height: 1px; background: var(--acid); }
+
+    .ticker {
+      overflow: hidden;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 30s linear infinite;
+    }
+    .ticker-item {
+      padding: 0 28px;
+      color: var(--muted);
+      font: 600 12px var(--display);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .ticker-item b { color: var(--acid); padding-right: 55px; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .section { padding: 96px 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 36px;
+    }
+    .section-heading h2 {
+      margin: 14px 0 0;
+      font: 600 clamp(40px, 6vw, 70px)/.95 var(--display);
+      letter-spacing: -.075em;
+      text-transform: uppercase;
+    }
+    .section-heading p {
+      max-width: 280px;
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+    .collection-grid { display: grid; grid-template-columns: 1.1fr .9fr .9fr; gap: 14px; }
+    .product { min-width: 0; }
+    .product-image {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #292824;
+    }
+    .product:first-child .product-image { aspect-ratio: 4 / 5.3; }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .6s cubic-bezier(.2,.7,.2,1);
+    }
+    .product:hover .product-image img { transform: scale(1.04); }
+    .tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 8px 10px;
+      background: var(--acid);
+      color: var(--ink);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .product-info { display: flex; justify-content: space-between; gap: 14px; padding-top: 16px; }
+    .product-name { font: 600 15px var(--display); text-transform: uppercase; }
+    .product-detail { margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .price { font-size: 12px; font-weight: 600; }
+
+    .manifesto {
+      position: relative;
+      min-height: 510px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #262521;
+    }
+    .manifesto::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(17,17,15,.94) 0%, rgba(17,17,15,.7) 48%, rgba(17,17,15,.12) 100%),
+        url("https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=85") center 47% / cover;
+    }
+    .manifesto-content { position: relative; max-width: 590px; padding: 85px 0; }
+    .manifesto h2 {
+      margin: 22px 0;
+      font: 600 clamp(45px, 7vw, 86px)/.9 var(--display);
+      letter-spacing: -.08em;
+      text-transform: uppercase;
+    }
+    .manifesto h2 em { color: var(--acid); font-style: normal; }
+    .manifesto p { max-width: 390px; color: rgba(239,238,232,.72); font-size: 13px; line-height: 1.9; }
+
+    .newsletter {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      padding: 92px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .newsletter h2 {
+      margin: 16px 0 0;
+      font: 600 clamp(37px, 5vw, 59px)/.95 var(--display);
+      letter-spacing: -.07em;
+      text-transform: uppercase;
+    }
+    .newsletter-form { display: flex; border-bottom: 1px solid rgba(239,238,232,.6); }
+    .newsletter-form input {
+      width: 100%;
+      min-width: 0;
+      padding: 17px 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--paper);
+      font-size: 12px;
+    }
+    .newsletter-form input::placeholder { color: var(--muted); }
+    .newsletter-form button {
+      padding: 0 4px 0 16px;
+      border: 0;
+      background: transparent;
+      color: var(--acid);
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .form-note { min-height: 18px; margin: 11px 0 0; color: var(--muted); font-size: 10px; }
+
+    footer { padding: 30px 0; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .copyright, .socials a { color: var(--muted); font-size: 10px; }
+    .socials { display: flex; gap: 23px; }
+    .socials a { text-transform: uppercase; letter-spacing: .1em; }
+    .socials a:hover { color: var(--acid); }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 40px, 560px); }
+      .announcement { font-size: 8px; }
+      header { top: 34px; }
+      .nav { height: 70px; }
+      .menu-toggle { display: block; }
+      .nav-shop { margin-left: auto; margin-right: 16px; padding: 10px 12px; font-size: 9px; }
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 22px 20px;
+        background: var(--ink);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+      .hero { min-height: 680px; height: 88svh; }
+      .hero::before {
+        background:
+          linear-gradient(90deg, rgba(14,14,13,.83), rgba(14,14,13,.23)),
+          linear-gradient(0deg, rgba(14,14,13,.56), transparent 60%),
+          url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85") 57% center / cover;
+      }
+      .hero-content { padding-top: 72px; }
+      h1 { font-size: clamp(58px, 16vw, 100px); }
+      .hero-index { right: 20px; bottom: 24px; font-size: 8px; }
+      .section { padding: 78px 0; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
+      .section-heading p { max-width: 330px; }
+      .collection-grid { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+      .product:first-child { grid-column: span 2; }
+      .product:first-child .product-image { aspect-ratio: 1.15; }
+      .product-name { font-size: 12px; }
+      .product-detail { font-size: 10px; }
+      .price { font-size: 11px; }
+      .manifesto { min-height: 490px; }
+      .manifesto::before { background-position: 58% center; }
+      .newsletter { grid-template-columns: 1fr; gap: 28px; padding: 72px 0; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Free shipping on orders over $100 &nbsp;·&nbsp; New season, same city</div>
+
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="wordmark" href="#" aria-label="Catwalk District home">CATWALK<span>DISTRICT</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="collection.html">Collection</a>
+        <a href="story.html">Our story</a>
+        <a href="audition.html">Auditions</a>
+        <a href="contact.html">Get in touch</a>
+      </div>
+      <a class="nav-shop" href="collection.html">Shop the drop ↗</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-content">
+        <div class="eyebrow">City-made. World-worn.</div>
+        <h1 id="hero-title">Walk<br>your <span>own</span><br>line.</h1>
+        <p class="hero-copy">Streetwear for the ones who set the pace, take the long way, and make every sidewalk a runway.</p>
+        <a class="button" href="collection.html">Explore the collection <span>↗</span></a>
+        <a class="audition-callout" href="audition.html">Want to walk with us? Apply for an audition ↗</a>
+      </div>
+      <div class="hero-index">Drop 01 &nbsp;—&nbsp; After hours</div>
+    </section>
+
+    <div class="ticker" aria-label="Independent style, made for the everyday">
+      <div class="ticker-track" aria-hidden="true">
+        <div class="ticker-item">Independent by nature <b>✳</b> Made for the everyday <b>✳</b> Move how you move <b>✳</b> Built in the city <b>✳</b></div>
+        <div class="ticker-item">Independent by nature <b>✳</b> Made for the everyday <b>✳</b> Move how you move <b>✳</b> Built in the city <b>✳</b></div>
+      </div>
+    </div>
+
+    <section class="section wrap" id="collection" aria-labelledby="collection-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">The current rotation</div>
+          <h2 id="collection-title">New in the<br>district.</h2>
+        </div>
+        <p>Everyday essentials with a point of view. Designed to be lived in, wherever the day takes you.</p>
+      </div>
+      <div class="collection-grid">
+        <article class="product">
+          <a class="product-image" href="collection.html" aria-label="View the District Uniform Oversized Tee">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1100&q=85" alt="Relaxed streetwear tee in a neutral studio setting" loading="lazy">
+            <span class="tag">Bestseller</span>
+          </a>
+          <div class="product-info">
+            <div><div class="product-name">District uniform tee</div><div class="product-detail">Heavyweight cotton · 3 colors</div></div>
+            <div class="price">$48</div>
+          </div>
+        </article>
+        <article class="product">
+          <a class="product-image" href="collection.html" aria-label="View the Off Grid Utility Jacket">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85" alt="Dark utility jacket with a clean streetwear silhouette" loading="lazy">
+            <span class="tag">New drop</span>
+          </a>
+          <div class="product-info">
+            <div><div class="product-name">Off grid jacket</div><div class="product-detail">Weather-ready · 2 colors</div></div>
+            <div class="price">$128</div>
+          </div>
+        </article>
+        <article class="product">
+          <a class="product-image" href="collection.html" aria-label="View the After Hours Everyday Cap">
+            <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85" alt="Black everyday cap against a simple backdrop" loading="lazy">
+          </a>
+          <div class="product-info">
+            <div><div class="product-name">After hours cap</div><div class="product-detail">Cotton twill · One size</div></div>
+            <div class="price">$36</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="manifesto" id="story" aria-labelledby="story-title">
+      <div class="wrap">
+        <div class="manifesto-content">
+          <div class="eyebrow">Not made to blend in</div>
+          <h2 id="story-title">The street<br>is <em>the stage.</em></h2>
+          <p>CATWALK DISTRICT is an independent streetwear label inspired by the people who make a city feel alive. No dress code. No sidelines. Just good clothes and your own kind of confidence.</p>
+          <a class="button" href="story.html">Get to know us <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter wrap" id="newsletter" aria-labelledby="newsletter-title">
+      <div>
+        <div class="eyebrow">The district dispatch</div>
+        <h2 id="newsletter-title">Good things<br>move fast.</h2>
+      </div>
+      <div>
+        <form class="newsletter-form" id="newsletter-form">
+          <label for="email" class="visually-hidden">Email address</label>
+          <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
+          <button type="submit">Count me in ↗</button>
+        </form>
+        <p class="form-note" id="form-note" aria-live="polite">First access to new drops, city stories, and the occasional surprise.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-row">
+      <a class="wordmark" href="#" aria-label="Catwalk District home">CATWALK<span>DISTRICT</span></a>
+      <div class="copyright">© <span id="year"></span> CATWALK DISTRICT. WALK YOUR OWN LINE.</div>
+      <div class="socials"><a href="https://instagram.com" aria-label="Instagram">Instagram ↗</a><a href="contact.html">Contact ↗</a></div>
+    </div>
+  </footer>
+
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector("#nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+      navLinks.classList.toggle("is-open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      }
+    });
+
+    document.querySelector("#newsletter-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = document.querySelector("#email");
+      document.querySelector("#form-note").textContent = `You're on the list. Keep an eye on ${email.value}.`;
+      event.target.reset();
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
